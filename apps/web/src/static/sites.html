@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Your sites · Glowing Neon Glitter</title>
+<link rel="stylesheet" href="/web/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">✨ Glowing Neon Glitter</a>
+  <nav data-nav></nav>
+</header>
+<main>
+  <section class="card" data-route="sites">
+    <h2>Your places</h2>
+    <p class="muted">Claim a domain to get a script tag for your site.</p>
+
+    <form data-form-claim>
+      <label class="field"><span>domain (no scheme)</span><input name="domain" required placeholder="example.com" /></label>
+      <label class="field"><span>site name</span><input name="siteName" required placeholder="My corner of the web" /></label>
+      <label class="field"><span>resource you reward</span>
+        <select name="resourceType">
+          <option value="berries">🍓 berries</option>
+          <option value="gold">💰 gold</option>
+          <option value="wood">🪵 wood</option>
+        </select>
+      </label>
+      <button class="btn" type="submit">Claim</button>
+      <div data-message-claim></div>
+    </form>
+
+    <hr style="border:none;border-top:1px dashed rgba(245,234,255,0.15);margin:24px 0" />
+    <h3>Claimed</h3>
+    <div data-sites-list class="muted">no sites yet</div>
+  </section>
+</main>
+<script src="/web/app.js" defer></script>
+</body>
+</html>

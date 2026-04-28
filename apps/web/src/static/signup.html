@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sign up · Glowing Neon Glitter</title>
+<link rel="stylesheet" href="/web/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">✨ Glowing Neon Glitter</a>
+  <nav><a href="/web/login.html">sign in</a></nav>
+</header>
+<main>
+  <section class="card" data-route="signup">
+    <h2>Make a character</h2>
+    <p class="muted">Pick a handle. We'll set you up with a starter character — you can dress them up next.</p>
+    <form data-form>
+      <label class="field"><span>email</span><input name="email" type="email" required autocomplete="email" /></label>
+      <label class="field"><span>handle (your @)</span><input name="handle" required autocomplete="username" minlength="2" maxlength="24" pattern="[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?" /></label>
+      <label class="field"><span>display name (optional)</span><input name="displayName" maxlength="48" /></label>
+      <label class="field"><span>password</span><input name="password" type="password" required autocomplete="new-password" minlength="8" /></label>
+      <button class="btn" type="submit">Create account</button>
+      <div data-message></div>
+    </form>
+  </section>
+</main>
+<script src="/web/app.js" defer></script>
+</body>
+</html>

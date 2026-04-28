@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - name: Install build deps for better-sqlite3
+        run: sudo apt-get update && sudo apt-get install -y python3 build-essential
+      - run: pnpm install --frozen-lockfile=false
+      - name: Build shared package (other packages reference it)
+        run: pnpm --filter @gng/shared run build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - name: Check widget bundle size (< 40KB gzipped)
+        run: |
+          size=$(gzip -c packages/widget/public/widget.js | wc -c)
+          echo "widget.js gzipped: $size bytes"
+          test "$size" -lt 40960

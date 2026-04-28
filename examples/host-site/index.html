@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chris's Place — a Glitter test site</title>
+
+<!-- 1. Verify ownership with a meta tag (or _gng-verify DNS TXT). -->
+<!-- Replace SITE_KEY_HERE with the site key issued at glitter.example.com/web/sites.html -->
+<meta name="gng-site-key" content="SITE_KEY_HERE" />
+
+<style>
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, #fff7e6 0%, #ffd6f1 100%);
+    min-height: 100vh;
+    font-family: 'Comic Sans MS', 'Comic Neue', system-ui, sans-serif;
+    padding: 32px 24px;
+    color: #3a1f4f;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    background: #fff8;
+    border: 4px dotted #ff7ac6;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 8px 8px 0 #ff7ac6;
+  }
+  h1 { font-size: 36px; margin: 0 0 8px; }
+  p { line-height: 1.7; }
+  marquee { color: #b14dff; font-weight: bold; }
+  blink { animation: blink 1.2s steps(2,start) infinite; }
+  @keyframes blink { to { visibility: hidden; } }
+</style>
+</head>
+<body>
+<main>
+  <marquee>welcome to my corner of the web ✿✿✿</marquee>
+  <h1>Chris's Place</h1>
+  <p>This is a tiny example host site for the Glowing Neon Glitter widget.
+     If everything's wired up, you'll see a little character icon in the
+     bottom-left of the page. Click it to pop by.</p>
+  <p>To make this work locally:</p>
+  <ol>
+    <li>Run <code>pnpm dev</code> at the repo root.</li>
+    <li>Sign up at <a href="http://localhost:8787/">localhost:8787</a>.</li>
+    <li>Make a character.</li>
+    <li>Claim a domain (e.g. <code>localhost</code>) — in dev, <code>DEV_AUTOVERIFY=true</code> auto-verifies it.</li>
+    <li>Replace <code>SITE_KEY_HERE</code> in this file with the site key.</li>
+    <li>Open this <code>index.html</code> via the file system or a static server.</li>
+  </ol>
+  <p><blink>✨ glitter is on ✨</blink></p>
+</main>
+
+<!-- 2. Drop the widget script. data-site-key matches the meta tag above. -->
+<script
+  src="http://localhost:8787/widget.js"
+  data-site-key="SITE_KEY_HERE"
+  defer
+></script>
+</body>
+</html>

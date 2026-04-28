@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Character creator · Glowing Neon Glitter</title>
+<link rel="stylesheet" href="/web/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">✨ Glowing Neon Glitter</a>
+  <nav data-nav></nav>
+</header>
+<main>
+  <section class="card" data-route="character">
+    <h2>Design your character</h2>
+    <p class="muted">Each part can be swapped. Hit "shuffle me up" if you want a surprise.</p>
+    <div class="creator">
+      <div>
+        <div class="preview" data-preview></div>
+        <label class="field" style="margin-top:16px"><span>character name</span><input name="name" maxlength="24" data-name placeholder="Sparkle" /></label>
+        <button class="btn btn-ghost" type="button" data-shuffle>🎲 shuffle me up</button>
+      </div>
+      <div>
+        <div class="parts-tabs" data-tabs></div>
+        <div class="parts-grid" data-grid></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn" type="button" data-save>Save character</button>
+    </div>
+    <div data-message></div>
+  </section>
+</main>
+<script src="/web/app.js" defer></script>
+</body>
+</html>

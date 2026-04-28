@@ -1,0 +1,25 @@
+{
+  "name": "glowing-neon-glitter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A wandering social layer for the open web — pop by your friends' sites, collect resources, build out your character.",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter \"./packages/*\" --filter \"./apps/*\" run dev",
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test",
+    "lint": "pnpm -r run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md}\"",
+    "db:migrate": "pnpm --filter @gng/server run db:migrate",
+    "db:reset": "pnpm --filter @gng/server run db:reset"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.4",
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.2"
+  }
+}
